@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ApexNovaSpire Investors Trade</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f9fafb;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      background: #111827;
+      padding: 40px;
+      margin-top: 60px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      max-width: 650px;
+      width: 100%;
+    }
+    header {
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #38bdf8;
+    }
+    input {
+      padding: 12px;
+      width: 70%;
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #f9fafb;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 18px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #111827;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0ea5e9; }
+    .error { color: #f87171; margin-top: 10px; }
+    .details { font-size: 18px; line-height: 1.6; margin-bottom: 30px; }
+    .countdown-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1f2937;
+      padding: 18px;
+      border-radius: 10px;
+    }
+    .countdown {
+      font-size: 24px;
+      font-weight: bold;
+      color: #facc15;
+      font-family: "Courier New", monospace;
+    }
+    .note {
+      font-size: 14px;
+      font-style: italic;
+      color: #9ca3af;
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>Inwestorzy ApexNovaSpire Handel</header>
+
+    <!-- First section: code input -->
+    <div id="codeSection">
+      <p>Cześć Tomek Francja, wpisz kod, aby zobaczyć proces wypłaty:</p>
+      <input type="text" id="codeInput" placeholder="Wpisz tutaj kod">
+      <button onclick="checkCode()">Składać</button>
+      <p id="error" class="error"></p>
+    </div>
+
+    <!-- Second section: withdrawal details (hidden initially) -->
+    <div id="withdrawalSection" style="display:none;">
+      <h2>Szczegóły wypłaty</h2>
+      <div class="details">
+        Kwota wypłaty: <strong>$13,512</strong> <strong>do tsyz91sysackpd4txexr71qtpe4ncfudku</strong><br>
+Zgodnie z francuskim prawem podatkowym, jesteś zobowiązany do uiszczenia należnej opłaty podatkowej związanej z przelewem przychodzącym. Płatność należy wpłacić bezpośrednio na wskazane konto wskazane przez właściwy organ. Dane do płatności:
+<strong>TWZN1UEUJP9GU5402SZQ FI577MZPB74FDC</strong><strong>$250</strong>.
+      </div>
+      <div class="countdown-wrapper">
+        <div id="countdown" class="countdown"></div>
+        <div class="note">Upewnij się, że płatność została zakończona nie później niż [czas odliczania], aby uniknąć kar lub dodatkowych opłat..</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const correctCode = "fgh397xde4T";
+    let countdownInterval;
+
+    function checkCode() {
+      const userCode = document.getElementById("codeInput").value.trim();
+      if (userCode === correctCode) {
+        document.getElementById("codeSection").style.display = "none";
+        document.getElementById("withdrawalSection").style.display = "block";
+        startCountdown(8 * 60 * 60); // 8 hours
+      } else {
+        document.getElementById("error").innerText = "Invalid code. Please try again.";
+      }
+    }
+
+    function startCountdown(seconds) {
+      const countdown = document.getElementById("countdown");
+      clearInterval(countdownInterval);
+
+      countdownInterval = setInterval(() => {
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+        countdown.innerText = `${hrs}h ${mins}m ${secs}s`;
+
+        if (seconds <= 0) {
+          clearInterval(countdownInterval);
+          countdown.innerText = "Countdown finished.";
+        }
+        seconds--;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
